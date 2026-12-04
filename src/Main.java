@@ -26,7 +26,7 @@ public class Main {
                 switch (opcion) {
                     case 1:
                         System.out.println("Número de cuenta: ");
-                        String numeroCuenta = scanner.nextLine();
+                        String numeroCuenta = scanner.nextLine().trim();
 
                         System.out.println("Nombre del titular: ");
                         String nombreTitular = scanner.nextLine();
@@ -48,9 +48,7 @@ public class Main {
 
                         if (cuentaConsulta != null){
                             System.out.println("Saldo : " + cuentaConsulta.consultarSaldo());
-                        } else {
-                            System.out.println("Cuenta no encontrada. ");
-                        }
+                        } 
                         break;
 
                     case 3:
@@ -63,12 +61,8 @@ public class Main {
                             System.out.print("Valor a depositar: ");
                             BigDecimal valorDeposito = new BigDecimal(scanner.nextLine());
 
-                            cuentaDeposito.depositar(valorDeposito);
-
-                            System.out.println("Depósito realizado");
-                        } else {
-                            System.out.println("Cuenta no encontrada.");
-                        }
+                            cuentaDeposito.depositar(valorDeposito);   
+                        } 
                         break;
 
                     case 4:
@@ -81,10 +75,8 @@ public class Main {
                             System.out.print("Valor a retirar: ");
                             BigDecimal valorRetiro = new BigDecimal(scanner.nextLine());
                             cuentaRetiro.retirar(valorRetiro);
-                            System.out.println("Retiro realizado.");
-                        } else {
-                            System.out.println("Cuenta no encontrada.");
-                        }
+                            
+                        } 
                         break;
 
                     case 5:

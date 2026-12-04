@@ -30,6 +30,9 @@ public class GestorCuentas {
         for (CuentaBancaria cuenta : cuentas){
             if (cuenta.getNumeroCuenta().equals(numeroCuenta)) {
                 return cuenta;
+            } else {
+                System.out.println("Cuenta no encontrada.");
+
             }
         }
         return null;

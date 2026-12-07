@@ -16,24 +16,24 @@ public class GestorCuentas {
     public void agregarCuenta(CuentaBancaria cuenta) {
         if (cuenta == null) {
             throw new IllegalArgumentException("La cuenta no puede ser nula");
-        }
-
-        if (buscarCuenta(cuenta.getNumeroCuenta()) != null) {
+        } else if (buscarCuenta(cuenta.getNumeroCuenta()) != null) {
             throw new IllegalArgumentException("La cuenta ya existe");
+        } else {
+            cuentas.add(cuenta);
         }
 
-        cuentas.add(cuenta);
-    }
+ }
 
     // Buscar una cuenta por su número
     public CuentaBancaria buscarCuenta(String numeroCuenta){
+
+        if(numeroCuenta == null) {
+            return null;
+        }
         for (CuentaBancaria cuenta : cuentas){
             if (cuenta.getNumeroCuenta().equals(numeroCuenta)) {
                 return cuenta;
-            } else {
-                System.out.println("Cuenta no encontrada.");
-
-            }
+            } 
         }
         return null;
     }

@@ -25,18 +25,18 @@ public class Main {
                 opcion = Integer.parseInt(scanner.nextLine());
                 switch (opcion) {
                     case 1:
-                        System.out.println("Número de cuenta: ");
-                        String numeroCuenta = scanner.nextLine().trim();
-
-                        System.out.println("Nombre del titular: ");
-                        String nombreTitular = scanner.nextLine();
-
-                        System.out.println("Saldo inicial: ");
-                        BigDecimal saldoInicial = new BigDecimal(scanner.nextLine());
-
-                        CuentaBancaria nuevaCuenta = new CuentaBancaria(numeroCuenta, nombreTitular, saldoInicial);
+                        
+                        String numeroCuenta = leerTextoObligatorio(scanner, "Número de cuenta: ", "número de cuenta");
+                        String nombreTitular = leerTextoObligatorio(scanner, "Nombre del titular: ", "nombre del titular");
+                        String id = leerTextoObligatorio(scanner, "Identificación del titular: ", "identificación del titular");
+                        String correo = leerTextoObligatorio(scanner, "Correo del titular: ", "correo del titular");
+                        BigDecimal saldoInicial = leerBigDecimalObligatorio(scanner, "Saldo inicial: ", "saldo inicial");
+                        
+                        Cliente titular = new Cliente(id, nombreTitular, correo);
+                        CuentaBancaria nuevaCuenta = new CuentaBancaria(numeroCuenta, titular, saldoInicial);
                         
                         gestorCuentas.agregarCuenta(nuevaCuenta);
+
                         System.out.println("Cuenta creada exitosamente.");
                         break;
 
@@ -48,7 +48,9 @@ public class Main {
 
                         if (cuentaConsulta != null){
                             System.out.println("Saldo : " + cuentaConsulta.consultarSaldo());
-                        } 
+                        } else {
+                            System.out.println("Cuenta no encontrada.");
+                        }
                         break;
 
                     case 3:
@@ -58,11 +60,12 @@ public class Main {
                         CuentaBancaria cuentaDeposito = gestorCuentas.buscarCuenta(numeroCuenta);
 
                         if (cuentaDeposito != null) {
-                            System.out.print("Valor a depositar: ");
-                            BigDecimal valorDeposito = new BigDecimal(scanner.nextLine());
-
+                            BigDecimal valorDeposito = leerBigDecimalObligatorio(scanner, "Valor a depositar: ", "valor a depositar");
+                            
                             cuentaDeposito.depositar(valorDeposito);   
-                        } 
+                        } else {
+                            System.out.println("Cuenta no encontrada.");
+                        }
                         break;
 
                     case 4:
@@ -72,11 +75,12 @@ public class Main {
                         CuentaBancaria cuentaRetiro = gestorCuentas.buscarCuenta(numeroCuenta);
 
                         if (cuentaRetiro != null) {
-                            System.out.print("Valor a retirar: ");
-                            BigDecimal valorRetiro = new BigDecimal(scanner.nextLine());
+                            BigDecimal valorRetiro = leerBigDecimalObligatorio(scanner, "Valor a retirar: ", "valor a retirar");
                             cuentaRetiro.retirar(valorRetiro);
                             
-                        } 
+                        } else {
+                            System.out.println("Cuenta no encontrada.");
+                        }
                         break;
 
                     case 5:
@@ -87,7 +91,9 @@ public class Main {
                         } else {
                             for (CuentaBancaria cuenta : cuentas) {
                                 System.out.println("Cuenta: " + cuenta.getNumeroCuenta()
-                                        + " | Titular: "  + cuenta.getTitular()
+                                        + " | ID Titular: " + cuenta.getTitular().getId()
+                                        + " | Nombre Titular: " + cuenta.getTitular().getNombre()
+                                        + " | Correo Titular: " + cuenta.getTitular().getCorreo()
                                         + " | Saldo: " + cuenta.consultarSaldo());
                             }
                         }
@@ -111,5 +117,23 @@ public class Main {
 
         scanner.close();
 
-    }      
+    }
+    
+    private static String leerTextoObligatorio (Scanner scanner, String mensaje, String nombreCampo) {
+        System.out.println(mensaje);
+        String valor = scanner.nextLine().trim();
+        if (valor.isEmpty()) {
+            throw new IllegalArgumentException("El campo " + nombreCampo + " no puede estar vacío.");
+        }
+        return valor;
+    }
+
+    private static BigDecimal  leerBigDecimalObligatorio (Scanner scanner, String mensaje, String nombreCampo) {
+        System.out.println(mensaje);
+        String entrada = scanner.nextLine().trim();
+        if (entrada.isEmpty()){
+            throw new IllegalArgumentException("El campo " + nombreCampo + " no puede estar vacío.");
+        }
+        return new BigDecimal(entrada);
+    }
 }

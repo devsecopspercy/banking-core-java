@@ -3,10 +3,10 @@ import  java.math.BigDecimal;
 public class  CuentaBancaria {
     
     private String numeroCuenta;
-    private String titular;
+    Cliente titular;
     private BigDecimal saldo;
 
-    public CuentaBancaria(String numeroCuenta, String titular,BigDecimal saldoInicial) {
+    public CuentaBancaria(String numeroCuenta, Cliente titular,BigDecimal saldoInicial) {
 
         if(saldoInicial == null || saldoInicial.compareTo(BigDecimal.ZERO) < 0) {
             throw new IllegalArgumentException("El saldo inicial no puede ser nulo o negativo");
@@ -21,7 +21,7 @@ public String getNumeroCuenta() {
     return numeroCuenta;
 }
 
-public String getTitular() {
+public Cliente getTitular() {
     return titular;
 }
 

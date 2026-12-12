@@ -27,6 +27,13 @@ public class Main {
                     case 1:
                         
                         String numeroCuenta = leerTextoObligatorio(scanner, "Número de cuenta: ", "número de cuenta");
+
+                        // Comprobación de existencia de la cuenta antes de crearla
+                        if (gestorCuentas.existeCuenta(numeroCuenta)) {
+                            System.out.println("Ya existe una cuenta con ese número");
+                            break;
+                        }
+
                         String nombreTitular = leerTextoObligatorio(scanner, "Nombre del titular: ", "nombre del titular");
                         String id = leerTextoObligatorio(scanner, "Identificación del titular: ", "identificación del titular");
                         String correo = leerTextoObligatorio(scanner, "Correo del titular: ", "correo del titular");
@@ -42,45 +49,45 @@ public class Main {
 
                     case 2:
                         System.out.println("Número de cuenta: ");
-                        numeroCuenta = scanner.nextLine();
+                        numeroCuenta = scanner.nextLine().trim();
+
+                        if (!gestorCuentas.existeCuenta(numeroCuenta)) {
+                            System.out.println("Cuenta no encontrada.");
+                            break;
+                        }
 
                         CuentaBancaria cuentaConsulta = gestorCuentas.buscarCuenta(numeroCuenta);
-
-                        if (cuentaConsulta != null){
-                            System.out.println("Saldo : " + cuentaConsulta.consultarSaldo());
-                        } else {
-                            System.out.println("Cuenta no encontrada.");
-                        }
+                        System.out.println("Saldo : " + cuentaConsulta.consultarSaldo());
                         break;
 
                     case 3:
                         System.out.print("Número de cuenta: ");
-                        numeroCuenta = scanner.nextLine();
+                        numeroCuenta = scanner.nextLine().trim();
+
+                        if (!gestorCuentas.existeCuenta(numeroCuenta)) {
+                            System.out.println("Cuenta no encontrada.");
+                            break;
+                        }
 
                         CuentaBancaria cuentaDeposito = gestorCuentas.buscarCuenta(numeroCuenta);
-
-                        if (cuentaDeposito != null) {
-                            BigDecimal valorDeposito = leerBigDecimalObligatorio(scanner, "Valor a depositar: ", "valor a depositar");
-                            
-                            cuentaDeposito.depositar(valorDeposito);   
-                        } else {
-                            System.out.println("Cuenta no encontrada.");
-                        }
+                        BigDecimal valorDeposito = leerBigDecimalObligatorio(scanner, "Valor a depositar: ", "valor a depositar");
+                        cuentaDeposito.depositar(valorDeposito);   
+                        System.out.println("Depósito realizado exitosamente.");
                         break;
 
                     case 4:
                         System.out.print("Número de cuenta: ");
                         numeroCuenta = scanner.nextLine();
 
-                        CuentaBancaria cuentaRetiro = gestorCuentas.buscarCuenta(numeroCuenta);
-
-                        if (cuentaRetiro != null) {
-                            BigDecimal valorRetiro = leerBigDecimalObligatorio(scanner, "Valor a retirar: ", "valor a retirar");
-                            cuentaRetiro.retirar(valorRetiro);
-                            
-                        } else {
+                        if (!gestorCuentas.existeCuenta(numeroCuenta)) {
                             System.out.println("Cuenta no encontrada.");
+                            break;
                         }
+
+                        CuentaBancaria cuentaRetiro = gestorCuentas.buscarCuenta(numeroCuenta);
+                        BigDecimal valorRetiro = leerBigDecimalObligatorio(scanner, "Valor a retirar: ", "valor a retirar");
+                        cuentaRetiro.retirar(valorRetiro);
+                        System.out.println("Retiro realizado exitosamente.");
                         break;
 
                     case 5:

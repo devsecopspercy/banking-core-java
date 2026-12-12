@@ -37,7 +37,7 @@ public void depositar(BigDecimal monto){
         return;
     }
     saldo = saldo.add(monto);
-    System.out.println("Depósito realizado");
+    
 
 }
 
@@ -51,7 +51,7 @@ public void retirar(BigDecimal monto){
         return;
     }
     saldo = saldo.subtract(monto);
-    System.out.println("Retiro realizado.");
+    
 }
 }
 

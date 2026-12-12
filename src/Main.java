@@ -18,7 +18,8 @@ public class Main {
             System.out.println("3. Depositar dinero");
             System.out.println("4. Retirar dinero");
             System.out.println("5. Listar cuentas");
-            System.out.println("6. Salir");
+            System.out.println("6. Buscar cuentas por ID de titular");
+            System.out.println("7. Salir");
             System.out.print("Seleccione una opción: ");
 
             try {
@@ -77,7 +78,7 @@ public class Main {
 
                     case 4:
                         System.out.print("Número de cuenta: ");
-                        numeroCuenta = scanner.nextLine();
+                        numeroCuenta = scanner.nextLine().trim();
 
                         if (!gestorCuentas.existeCuenta(numeroCuenta)) {
                             System.out.println("Cuenta no encontrada.");
@@ -107,6 +108,24 @@ public class Main {
                         break;
                     
                     case 6: 
+                        String idBuscado = leerTextoObligatorio(scanner, "Identificación del titular: ", "identificación del titular");
+                        List<CuentaBancaria> cuentasCliente = gestorCuentas.buscarCuentasPorIdCliente(idBuscado);
+
+                        if (cuentasCliente.isEmpty()) {
+                            System.out.println("No se encontraron cuentas para el ID proporcionado: " + idBuscado);
+                        } else {
+                            System.out.println("Cuentas encontradas (" + cuentasCliente.size() + "):");
+                            for (CuentaBancaria cuenta : cuentasCliente) {
+                                System.out.println("Cuenta: " + cuenta.getNumeroCuenta()
+                                        + " | Nombre Titular: " + cuenta.getTitular().getNombre()
+                                        + " | Correo Titular: " + cuenta.getTitular().getCorreo()
+                                        + " | Saldo: " + cuenta.consultarSaldo());
+                            }
+                        }
+                    break;
+                        
+
+                    case 7:
                         System.out.println("Gracias por utilizar el sistema.");
                         break;
 
@@ -120,7 +139,7 @@ public class Main {
             } catch (IllegalArgumentException e){
                 System.out.println("Error: " + e.getMessage());
             }
-        } while (opcion != 6);
+        } while (opcion != 7);
 
         scanner.close();
 

@@ -3,7 +3,7 @@ import  java.math.BigDecimal;
 public class  CuentaBancaria {
     
     private String numeroCuenta;
-    Cliente titular;
+    private Cliente titular;
     private BigDecimal saldo;
 
     public CuentaBancaria(String numeroCuenta, Cliente titular,BigDecimal saldoInicial) {
@@ -44,6 +44,7 @@ public void depositar(BigDecimal monto){
 public void retirar(BigDecimal monto){
     if (monto == null || monto.compareTo(BigDecimal.ZERO) <= 0) {
         System.out.println("Error: el monto a retirar debe ser mayor que cero.");
+        return;
     }
 
     if (saldo.compareTo(monto) < 0) {
@@ -53,6 +54,8 @@ public void retirar(BigDecimal monto){
     saldo = saldo.subtract(monto);
     
 }
+
+
 }
 
     

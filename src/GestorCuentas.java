@@ -48,6 +48,26 @@ public class GestorCuentas {
         }
         return null;
     }
+
+    // Consultar cuenta de un cliente por su identificación
+    public List<CuentaBancaria> buscarCuentasPorIdCliente(String idCliente) {
+        List<CuentaBancaria> cuentasCliente = new ArrayList<>();
+
+        if (idCliente == null || idCliente.isBlank()) {
+            return cuentasCliente; // Retorna lista vacía si el ID es nulo o vacío
+        }
+
+        String idObjetivo = idCliente.trim();
+        for (CuentaBancaria cuenta : cuentas) {
+            if (cuenta != null && cuenta.getTitular() != null) {
+                String idTitular = cuenta.getTitular().getId();
+                if (idTitular != null && idObjetivo.equalsIgnoreCase(idTitular.trim())){
+                    cuentasCliente.add(cuenta);
+                }
+            }
+        }
+        return cuentasCliente;
+    }
     
     // Listar todas las cuentas
     public List<CuentaBancaria> listarCuentas() {

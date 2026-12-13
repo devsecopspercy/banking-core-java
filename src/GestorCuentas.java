@@ -25,24 +25,23 @@ public class GestorCuentas {
 
  }
 
- // Comprobar si una cuenta existe por su número
- public boolean existeCuenta(String numeroCuenta) {
-    if (numeroCuenta == null || numeroCuenta.isBlank()) {
+    // Comprobar si una cuenta existe por su número
+    public boolean existeCuenta(long numeroCuenta) {
+     if (numeroCuenta <= 0) {
         return false;
     }
-    return buscarCuenta(numeroCuenta.trim()) != null;
+    return buscarCuenta(numeroCuenta) != null;
  }
 
     // Buscar una cuenta por su número
-    public CuentaBancaria buscarCuenta(String numeroCuenta){
+    public CuentaBancaria buscarCuenta(long numeroCuenta){
 
-        if(numeroCuenta == null || numeroCuenta.isBlank()) {
+        if(numeroCuenta <=0) {
             return null;
         }
             
-        String objetivo = numeroCuenta.trim();
         for (CuentaBancaria cuenta : cuentas){
-            if (cuenta != null  && objetivo.equals(cuenta.getNumeroCuenta())) {
+            if (cuenta != null  &&  cuenta.getNumeroCuenta() == numeroCuenta){
                 return cuenta;
             } 
         }

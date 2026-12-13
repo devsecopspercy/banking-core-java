@@ -27,7 +27,7 @@ public class Main {
                 switch (opcion) {
                     case 1:
                         
-                        String numeroCuenta = leerTextoObligatorio(scanner, "Número de cuenta: ", "número de cuenta");
+                        long numeroCuenta = leerLongObligatorio(scanner, "Número de cuenta: ", "número de cuenta");
 
                         // Comprobación de existencia de la cuenta antes de crearla
                         if (gestorCuentas.existeCuenta(numeroCuenta)) {
@@ -49,8 +49,7 @@ public class Main {
                         break;
 
                     case 2:
-                        System.out.println("Número de cuenta: ");
-                        numeroCuenta = scanner.nextLine().trim();
+                        numeroCuenta = leerLongObligatorio(scanner, "Número de cuenta: ", "número de cuenta");
 
                         if (!gestorCuentas.existeCuenta(numeroCuenta)) {
                             System.out.println("Cuenta no encontrada.");
@@ -62,8 +61,7 @@ public class Main {
                         break;
 
                     case 3:
-                        System.out.print("Número de cuenta: ");
-                        numeroCuenta = scanner.nextLine().trim();
+                        numeroCuenta = leerLongObligatorio(scanner, "Número de cuenta: ", "número de cuenta");
 
                         if (!gestorCuentas.existeCuenta(numeroCuenta)) {
                             System.out.println("Cuenta no encontrada.");
@@ -77,8 +75,7 @@ public class Main {
                         break;
 
                     case 4:
-                        System.out.print("Número de cuenta: ");
-                        numeroCuenta = scanner.nextLine().trim();
+                        numeroCuenta = leerLongObligatorio(scanner, "Número de cuenta: ", "número de cuenta");
 
                         if (!gestorCuentas.existeCuenta(numeroCuenta)) {
                             System.out.println("Cuenta no encontrada.");
@@ -150,6 +147,19 @@ public class Main {
         String valor = scanner.nextLine().trim();
         if (valor.isEmpty()) {
             throw new IllegalArgumentException("El campo " + nombreCampo + " no puede estar vacío.");
+        }
+        return valor;
+    }
+
+    private static long leerLongObligatorio (Scanner scanner, String mensaje, String nombreCampo) {
+        System.out.println(mensaje);
+        String entrada = scanner.nextLine().trim();
+        if (entrada.isEmpty()) {
+            throw new IllegalArgumentException("El campo " + nombreCampo + " no puede estar vacío.");
+        }
+        long valor = Long.parseLong(entrada);
+        if (valor <= 0){
+            throw new IllegalArgumentException("El campo " + nombreCampo + " debe ser mayor que cero.");
         }
         return valor;
     }

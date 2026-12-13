@@ -26,6 +26,7 @@ public class GestorCuentas {
  }
 
     // Comprobar si una cuenta existe por su número
+    // Devuelve boolean (verdadero/falso): false significa que no existe o no es válida
     public boolean existeCuenta(long numeroCuenta) {
      if (numeroCuenta <= 0) {
         return false;
@@ -34,6 +35,7 @@ public class GestorCuentas {
  }
 
     // Buscar una cuenta por su número
+    // Devuelve CuentaBancaria (objeto): null significa que no existe esa cuenta
     public CuentaBancaria buscarCuenta(long numeroCuenta){
 
         if(numeroCuenta <=0) {

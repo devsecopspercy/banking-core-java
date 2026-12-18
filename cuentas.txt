@@ -1,0 +1,2 @@
+1;123;Ana Perez;1700
+2;002;Carlos Gomez;1900

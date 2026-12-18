@@ -8,6 +8,7 @@ public class Main {
 
         Scanner scanner = new Scanner(System.in);
         GestorCuentas gestorCuentas = new GestorCuentas();
+        ArchivoService archivoService = new ArchivoService();
 
         int opcion  = 0;
 
@@ -19,11 +20,12 @@ public class Main {
             System.out.println("4. Retirar dinero");
             System.out.println("5. Listar cuentas");
             System.out.println("6. Buscar cuentas por ID de titular");
-            System.out.println("7. Salir");
+            System.out.println("7. Consultar archivo cuentas.txt");
+            System.out.println("8. Salir");
             System.out.print("Seleccione una opción: ");
 
             try {
-                opcion = Integer.parseInt(scanner.nextLine());
+                opcion = Integer.parseInt(scanner.nextLine().trim());
                 switch (opcion) {
                     case 1:
                         
@@ -44,6 +46,7 @@ public class Main {
                         CuentaBancaria nuevaCuenta = new CuentaBancaria(numeroCuenta, titular, saldoInicial);
                         
                         gestorCuentas.agregarCuenta(nuevaCuenta);
+                        archivoService.guardar(gestorCuentas.listarCuentas());
 
                         System.out.println("Cuenta creada exitosamente.");
                         break;
@@ -70,8 +73,9 @@ public class Main {
 
                         CuentaBancaria cuentaDeposito = gestorCuentas.buscarCuenta(numeroCuenta);
                         BigDecimal valorDeposito = leerBigDecimalObligatorio(scanner, "Valor a depositar: ", "valor a depositar");
-                        cuentaDeposito.depositar(valorDeposito);   
-                        System.out.println("Depósito realizado exitosamente.");
+                        cuentaDeposito.depositar(valorDeposito); 
+                        archivoService.guardar(gestorCuentas.listarCuentas());  
+                        System.out.println("Depósito realizado y guardado.");
                         break;
 
                     case 4:
@@ -85,6 +89,7 @@ public class Main {
                         CuentaBancaria cuentaRetiro = gestorCuentas.buscarCuenta(numeroCuenta);
                         BigDecimal valorRetiro = leerBigDecimalObligatorio(scanner, "Valor a retirar: ", "valor a retirar");
                         cuentaRetiro.retirar(valorRetiro);
+                        archivoService.guardar(gestorCuentas.listarCuentas());
                         System.out.println("Retiro realizado exitosamente.");
                         break;
 
@@ -123,7 +128,14 @@ public class Main {
                         
 
                     case 7:
-                        System.out.println("Gracias por utilizar el sistema.");
+
+                        archivoService.leerCuentas();
+                        break;
+                        
+
+                    case 8:
+                        archivoService.guardar(gestorCuentas.listarCuentas());
+                       System.out.println("Datos guardados. Gracias por utilizar el sistema");
                         break;
 
                     default:
